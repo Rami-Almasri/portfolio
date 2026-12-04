@@ -27,7 +27,20 @@ It replaced a WhatsApp group.
 
 ---
 
-## 2. Aqar Syria — Smart Real-Estate SaaS  ⭐ Flagship
+## 2. STACK. — Interactive Restaurant Ordering Platform  ⭐ Flagship
+**Stack:** Laravel 12 · PHP 8.2 · Sanctum · Reverb · MySQL · React 19 · TypeScript · Vite · Tailwind v4 · Motion · Zustand · Docker
+**Live demo:** `demos/stack/` (the real React app with an in-browser API recorded from the Laravel backend)
+
+Customers build their food layer by layer and watch it assemble; the backend owns every price, rule, stock count and order state.
+
+- **Composition engine, not a hard-coded product:** steps with min/max selections, per-option prices and quantity limits, removable/reorderable flags, stack positions, excludes/requires rules, chef presets and combos — all database-driven.
+- **One price, two engines:** the rules run in TypeScript for instant feedback and in PHP as the authority; both test suites execute the same `pricing-cases.json`. The browser never sends a price.
+- **Atomic orders:** idempotency keys, row locks on order numbering, coupons and ingredient stock (no overselling), immutable per-item snapshots, a guarded status state machine.
+- **SVG "turntable" visual:** procedural ingredient slices with angle-placed details; spring add/remove/reorder animations configured as data; reduced-motion aware; no WebGL.
+- **Restaurant side:** realtime kitchen display, driver app, live tracking, admin analytics (most added/removed ingredients, builder funnel), composition editor with live preview, ingredient visual/animation editor, stock ledger, coupons, hours, zones, QR tables, audit log.
+- **Quality:** 61 PHPUnit + 24 Vitest tests, strict TypeScript, EN/AR with full RTL, server-side SEO, GDPR-style export/delete.
+
+## 3. Aqar Syria — Smart Real-Estate SaaS  ⭐ Flagship
 **Source:** _Not published._
 **Live Demo:** local demo under `demos/`.
 **Stack:** Laravel 12 · Blade · Alpine.js · GSAP/AOS · Chart.js · Leaflet · dompdf (ar-php) · Sanctum · SQLite→MySQL
@@ -42,7 +55,7 @@ Subscription SaaS that turns paper-based brokerages into data-driven platforms.
 
 ---
 
-## 3. Alboraq — Samsung Retail E-commerce (Arabic RTL)
+## 4. Alboraq — Samsung Retail E-commerce (Arabic RTL)
 **Source:** _Not published._
 **Live Demo:** local demo under `demos/`.
 **Stack:** Laravel 12 · React 19 · Vite · Tailwind · Framer Motion · Spatie Permission · Spatie Media Library · Sanctum
@@ -56,7 +69,7 @@ Full e-commerce platform for البراق للاتصالات, an authorized Sams
 
 ---
 
-## 4. Dr.pets — Pet-care Marketplace
+## 5. Dr.pets — Pet-care Marketplace
 **Source:** _Not published._
 **Live Demo:** local demo under `demos/`.
 **Stack:** Laravel 11 · React 18 · Vite · Tailwind · Framer Motion · React Router · Stripe · Sanctum
@@ -69,7 +82,7 @@ All-in-one pet-care platform: shop supplies, book vets/groomers, community.
 
 ---
 
-## 5. Petit Monde — Children's Fashion Store
+## 6. Petit Monde — Children's Fashion Store
 **Source:** _Not published._
 **Live Demo:** local demo under `demos/`.
 **Stack:** Laravel 12 · React 18 · Vite · Tailwind · Framer Motion · Spatie Permission · Axios
@@ -83,7 +96,7 @@ Children's-fashion storefront with a seeded, realistic catalog (4 categories, 16
 
 ---
 
-## 6. Soaply — Artisan Soap E-commerce
+## 7. Soaply — Artisan Soap E-commerce
 **Source:** _Not published._
 **Live Demo:** local demo under `demos/`.
 **Stack:** Laravel 11 (API) · React · MySQL · Sanctum · Context API · Axios · Tailwind
@@ -94,7 +107,7 @@ Mobile-first storefront for handmade soap with real-time search/filter and a Con
 
 ---
 
-## 7. Todo Fullstack — Fundamentals, done right
+## 8. Todo Fullstack — Fundamentals, done right
 **Source:** _Not published._
 **Live Demo:** local demo under `demos/`.
 **Stack:** Laravel · React · Material UI · REST · MySQL · Axios

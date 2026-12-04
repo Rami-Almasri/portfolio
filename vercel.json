@@ -3,6 +3,10 @@
     {
       "source": "/demos/fleetview/((?!static/|cars/|brands/).*)",
       "destination": "/demos/fleetview/index.html"
+    },
+    {
+      "source": "/demos/stack/((?!assets/|favicon).*)",
+      "destination": "/demos/stack/index.html"
     }
   ]
 }

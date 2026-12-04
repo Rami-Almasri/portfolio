@@ -23,6 +23,20 @@ const PROJECTS = [
     tags: ['Laravel 12', 'React 19', 'Workflow State Machine', '134 Tables', '493 Endpoints', 'Sanctum + RBAC', 'Docker', 'Odoo · Sheets · REST Sync'],
   },
   {
+    name: 'STACK.',
+    repo: 'stack-restaurant-platform',
+    demo: 'demos/stack/',
+    caseStudy: 'stack',
+    cover: 'assets/stack/builder.webp',
+    sub: 'Interactive Restaurant Ordering Platform',
+    badge: 'Flagship · Interactive',
+    featured: true,
+    filters: ['ecommerce', 'react', 'laravel'],
+    desc: 'A restaurant platform where customers build their food layer by layer and watch it assemble. Add cheddar and it drops onto the burger; add another and the stack gets taller; remove the tomato and it lifts away while price and calories count up and down. Behind it: server-priced cart and checkout, a realtime kitchen display, driver app, live order tracking and an admin with a live composition editor.',
+    note: 'The builder is a data-driven composition engine, not a hard-coded sandwich: steps, quantity limits, exclusion/dependency rules and stack order all come from the database. The same rules run twice — in PHP (authoritative) and in TypeScript (instant feedback) — and both are tested against one shared pricing fixture, so the price a customer sees is provably the price Laravel charges. Orders are atomic: idempotency keys stop double-clicks, row locks stop overselling, and every item stores an immutable snapshot.',
+    tags: ['Laravel 12', 'React 19 · TypeScript', 'Composition Engine', 'Realtime (Reverb)', 'Kitchen Display', 'Stripe Webhooks', 'EN/AR · RTL', '85 Tests'],
+  },
+  {
     name: 'Aqar Syria',
     repo: 'Real-Estate',
     demo: 'demos/aqar/index.html',
@@ -104,9 +118,9 @@ const IMPACT = [
 
 const STACK = [
   { title: 'Backend', items: ['PHP', 'Laravel', 'RESTful API Design', 'MVC + Service Pattern', 'Sanctum / Passport', 'API Security', 'Eloquent ORM', 'Stripe', 'dompdf'] },
-  { title: 'Frontend', items: ['React.js', 'JavaScript (ES6+)', 'Material UI (MUI)', 'Tailwind CSS', 'Axios', 'State Management', 'Vite', 'Framer Motion'] },
+  { title: 'Frontend', items: ['React.js', 'TypeScript', 'JavaScript (ES6+)', 'Zustand', 'Material UI (MUI)', 'Tailwind CSS', 'Axios', 'State Management', 'Vite', 'Framer Motion'] },
   { title: 'Database', items: ['MySQL', 'Database Design', 'Normalization', 'Query Optimization', 'Indexing', 'SQLite'] },
-  { title: 'Tools & DevOps', items: ['Git / GitHub', 'Postman', 'Pusher (Real-time)', 'Firebase (FCM)', 'Clean Code', 'Chart.js', 'Leaflet'] },
+  { title: 'Tools & DevOps', items: ['Git / GitHub', 'Docker', 'Postman', 'Pusher (Real-time)', 'Laravel Reverb (WebSockets)', 'Firebase (FCM)', 'Clean Code', 'Chart.js', 'Leaflet'] },
 ];
 
 /* ---------- Case study content (Aqar Syria) ---------- */
@@ -186,6 +200,81 @@ closed</code></pre>
 
     <div class="cs-cta">
       <span class="cs-private">🔒 Private client system — source is not public. Walkthrough available on request.</span>
+    </div>
+  `,
+
+  stack: `
+    <span class="cs-tag">Case Study · Flagship</span>
+    <h2 class="cs-title">STACK. <span class="grad">— Build it your way</span></h2>
+    <p class="cs-lead">A restaurant ordering platform where the menu is a construction kit. Customers assemble their burger layer by layer and watch it happen — while underneath, a Laravel backend owns every price, rule, stock count and order state.</p>
+    <figure class="cs-shot"><img src="assets/stack/home.webp" alt="STACK home page — a burger assembles itself from the live menu" loading="lazy"><figcaption>The home hero assembles a real burger from the live menu, layer by layer.</figcaption></figure>
+
+    <div class="cs-section">
+      <h3>① The Problem</h3>
+      <p>Customisation on most ordering sites is a long form of checkboxes: you can't see what you're making, prices change somewhere off-screen, and the kitchen receives a list it has to decode. I wanted the opposite — <strong>you see the food you are designing</strong>, every change has an instant visible cost, and the kitchen gets exact build instructions.</p>
+    </div>
+
+    <div class="cs-section">
+      <h3>② The Builder Is an Engine, Not a Sandwich</h3>
+      <p>Nothing is hard-coded. A product is a set of <strong>steps</strong> (bun, protein, cheese, toppings, sauce, extras) with min/max selections; each option carries a price, default quantity, quantity limits, whether it can be removed or moved, and a <strong>stack position</strong>. Cross-option rules handle <em>"vegan cheese can't be combined with cheddar"</em> and <em>"jalapeños require spicy mayo"</em>. Pizza, wraps, drinks and combos reuse the same engine with different layouts.</p>
+      <div class="cs-gallery">
+        <figure><img src="assets/stack/builder.webp" alt="Builder with extra cheddar, no tomato and bacon" loading="lazy"><figcaption>Extra cheddar ×2, no tomato, + bacon → $11.50 · 745 kcal, updated instantly.</figcaption></figure>
+        <figure><img src="assets/stack/builder-layers.webp" alt="Drag-to-reorder layer list" loading="lazy"><figcaption>Layers can be re-stacked by drag (or keyboard); the bun stays locked in place.</figcaption></figure>
+      </div>
+      <pre class="cs-code"><code>unit = base_price
+     + Σ option.price × max(0, qty − included_default_qty)
+     − cheapest N extras in a group   // "first extra sauce free"
+     + combo slot surcharges</code></pre>
+    </div>
+
+    <div class="cs-section">
+      <h3>③ Making Food Feel Physical — Without Three.js</h3>
+      <p>Each ingredient is a procedural SVG slice drawn from structured data (shape, colours, thickness, overlap). Surface details — sesame seeds, cheese corners and drips, tomato slices, bacon strips — are placed by polar angle, so dragging spins them around the stack: a <strong>turntable that reads as 3D</strong> for a few hundred SVG nodes, no WebGL, smooth on mid-range phones. Admins pick each ingredient's entry animation from presets (drop, slide, pop, bounce, flip…) stored as data, never code. Adding a slice springs it into place; removing one lifts it away while the stack settles; a second cheddar physically makes the burger taller. Reduced-motion users get simple fades.</p>
+    </div>
+
+    <div class="cs-section">
+      <h3>④ The Price You See Is the Price You Pay</h3>
+      <p>The rules exist <strong>twice</strong>: in TypeScript for instant feedback, and in PHP as the only authority. Both engines run the same <code>pricing-cases.json</code> fixture in their test suites — if they ever disagree, CI fails. The browser never sends a price; the server re-resolves every cart line and order from option ids alone, and a test proves a submitted <code>total = 1</code> is ignored.</p>
+      <ul class="cs-list">
+        <li><strong>Atomic orders:</strong> one transaction locks the order-number row, the coupon row and the ingredient stock rows (in id order, to avoid deadlocks) — no overselling the last avocado, no double-spent coupon.</li>
+        <li><strong>Idempotency keys</strong> turn a double-clicked "Place order" into exactly one order, even under a race.</li>
+        <li><strong>Immutable snapshots:</strong> every order item stores names, prices, layers and visuals, so changing a price tomorrow never rewrites yesterday's receipt.</li>
+        <li><strong>Payments</strong> behind a gateway interface (cash + Stripe Checkout); orders are marked paid only by signature-verified, de-duplicated webhooks — never by the success page.</li>
+      </ul>
+    </div>
+
+    <div class="cs-section">
+      <h3>⑤ The Restaurant Side</h3>
+      <div class="cs-gallery">
+        <figure><img src="assets/stack/kitchen.webp" alt="Kitchen display system" loading="lazy"><figcaption>Kitchen display: orders arrive over WebSockets with exact instructions — “✕ No Vine Tomato”, “+ Aged Cheddar ×2”.</figcaption></figure>
+        <figure><img src="assets/stack/tracking.webp" alt="Live order tracking" loading="lazy"><figcaption>The customer's timeline moves as the kitchen taps through each stage.</figcaption></figure>
+        <figure><img src="assets/stack/composition-editor.webp" alt="Admin composition editor with live preview" loading="lazy"><figcaption>Admins drag layers and edit steps, prices and rules with a live preview running the customer engine.</figcaption></figure>
+        <figure><img src="assets/stack/admin-dashboard.webp" alt="Admin analytics dashboard" loading="lazy"><figcaption>Analytics answer menu questions: most-added and most-removed ingredients, profitable extras, builder funnel.</figcaption></figure>
+      </div>
+      <p class="cs-fine">Also: a driver app, stock ledger with low-stock alerts, coupons (percent, fixed, free delivery, free ingredient, buy-X-get-Y), opening hours with special days, delivery zones, QR-code dine-in tables, an audit log, GDPR-style export and deletion, and SEO that Laravel injects server-side.</p>
+    </div>
+
+    <div class="cs-section">
+      <h3>⑥ Built for Real Users</h3>
+      <div class="cs-gallery cs-gallery-3">
+        <figure><img src="assets/stack/arabic.webp" alt="Arabic right-to-left builder" loading="lazy"><figcaption>Full Arabic RTL — layout, animation direction and number formatting.</figcaption></figure>
+        <figure class="cs-phone"><img src="assets/stack/mobile-builder.webp" alt="Mobile builder" loading="lazy"><figcaption>Mobile-first builder.</figcaption></figure>
+        <figure><img src="assets/stack/builder-review.webp" alt="Review step with nutrition and allergens" loading="lazy"><figcaption>Nutrition and allergens — without medical promises.</figcaption></figure>
+      </div>
+      <div class="cs-er">
+        <div class="er-node">61 <small>backend tests</small></div>
+        <div class="er-node">24 <small>frontend tests</small></div>
+        <div class="er-node">117 <small>routes</small></div>
+        <div class="er-node">5 <small>roles, server-enforced</small></div>
+        <div class="er-node">2 <small>languages · RTL</small></div>
+        <div class="er-node">1 <small>shared pricing fixture</small></div>
+      </div>
+      <p class="cs-fine">PHP 8.2 · Laravel 12 · Sanctum · Reverb · MySQL · Redis-ready queues · React 19 · TypeScript (strict) · Vite · Tailwind v4 · Motion · Zustand · Docker.</p>
+    </div>
+
+    <div class="cs-cta">
+      <a href="demos/stack/" target="_blank" rel="noopener" class="btn btn-primary">Build a burger in the live demo ↗</a>
+      <span class="cs-fine">The demo runs the real React app with an in-browser API recorded from the Laravel backend.</span>
     </div>
   `,
 
@@ -290,6 +379,7 @@ document.getElementById('projects').innerHTML = PROJECTS.map((p, i) => `
       <span class="project-badge">${p.badge}</span>
       <span class="project-num">0${i + 1}</span>
     </div>
+    ${p.cover ? `<a href="${p.demo ?? '#'}" target="_blank" rel="noopener" class="project-cover" aria-label="Open the ${p.name} live demo"><img src="${p.cover}" alt="${p.name} — ${p.sub}" loading="lazy" decoding="async" width="1440" height="900"></a>` : ''}
     <h3>${p.name}</h3>
     <div class="sub">${p.sub}</div>
     <p class="desc">${p.desc}</p>
