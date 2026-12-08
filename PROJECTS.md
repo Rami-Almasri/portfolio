@@ -40,7 +40,24 @@ Customers build their food layer by layer and watch it assemble; the backend own
 - **Restaurant side:** realtime kitchen display, driver app, live tracking, admin analytics (most added/removed ingredients, builder funnel), composition editor with live preview, ingredient visual/animation editor, stock ledger, coupons, hours, zones, QR tables, audit log.
 - **Quality:** 61 PHPUnit + 24 Vitest tests, strict TypeScript, EN/AR with full RTL, server-side SEO, GDPR-style export/delete.
 
-## 3. Aqar Syria — Smart Real-Estate SaaS  ⭐ Flagship
+## 3. FitCoach — Multi-Tenant Fitness Coaching & Gym SaaS  ⭐ Flagship
+**Stack:** Laravel 12 · PHP 8.2 · Sanctum · spatie/laravel-permission (teams) · spatie/laravel-translatable · MySQL/MariaDB · React 18 · Vite · MUI 6 · React Query · react-hook-form · Recharts · dnd-kit
+**Live demo:** `demos/fitcoach/` (the real React app with an in-browser API recorded from the Laravel backend; sign in as owner, coach or athlete)
+
+A white-label platform gyms and coaches run their whole business on: Admin, Coach and Player portals plus a CMS-driven public website per gym, fully bilingual (EN/AR, RTL).
+
+- **Training engine:** workout builder with supersets/circuits/EMOM and set fields that adapt to each exercise's tracking type; programs as phases → weeks → days with progression rules that only produce coach-reviewed suggestions; assignments snapshot each athlete's sessions.
+- **Workout mode:** idempotent session start and set upserts (safe on flaky gym Wi-Fi), rest timer, substitutions within coach rules, PR detection (max weight / reps / e1RM / volume) only against a prior baseline.
+- **Anatomy body map:** every SVG region has a DB identity (`body_region → muscle → exercise` with primary/secondary roles); the renderer is swappable for 3D via `model_identifier`.
+- **Tenancy & authorization:** single-DB `gym_id` global scope that fails closed, tenant resolved before route-model binding, per-gym roles cloned from templates, permission-driven portals, server-side escalation checks.
+- **Business side:** memberships with a guarded state machine, invoices with sequential numbering under row locks, idempotent manual payments, partial refunds, coupons, signed + de-duplicated Stripe webhooks, revenue/churn reports, gamification (points, levels, badges, challenges, opt-in leaderboards).
+- **Scale:** ~130 tables · 689 API routes · 117 models · 337 React components · 218 feature tests (2,316 assertions).
+
+> **Note:** "Nothing hard-coded" was treated as an architectural constraint, not a slogan: exercises, muscles, plans, prices, roles, notification texts, settings, feature flags and page content all come from the database and are editable per gym — which is what makes it sellable to more than one gym.
+
+---
+
+## 4. Aqar Syria — Smart Real-Estate SaaS  ⭐ Flagship
 **Source:** _Not published._
 **Live Demo:** local demo under `demos/`.
 **Stack:** Laravel 12 · Blade · Alpine.js · GSAP/AOS · Chart.js · Leaflet · dompdf (ar-php) · Sanctum · SQLite→MySQL
@@ -55,7 +72,7 @@ Subscription SaaS that turns paper-based brokerages into data-driven platforms.
 
 ---
 
-## 4. Alboraq — Samsung Retail E-commerce (Arabic RTL)
+## 5. Alboraq — Samsung Retail E-commerce (Arabic RTL)
 **Source:** _Not published._
 **Live Demo:** local demo under `demos/`.
 **Stack:** Laravel 12 · React 19 · Vite · Tailwind · Framer Motion · Spatie Permission · Spatie Media Library · Sanctum
@@ -69,7 +86,7 @@ Full e-commerce platform for البراق للاتصالات, an authorized Sams
 
 ---
 
-## 5. Dr.pets — Pet-care Marketplace
+## 6. Dr.pets — Pet-care Marketplace
 **Source:** _Not published._
 **Live Demo:** local demo under `demos/`.
 **Stack:** Laravel 11 · React 18 · Vite · Tailwind · Framer Motion · React Router · Stripe · Sanctum
@@ -82,7 +99,7 @@ All-in-one pet-care platform: shop supplies, book vets/groomers, community.
 
 ---
 
-## 6. Petit Monde — Children's Fashion Store
+## 7. Petit Monde — Children's Fashion Store
 **Source:** _Not published._
 **Live Demo:** local demo under `demos/`.
 **Stack:** Laravel 12 · React 18 · Vite · Tailwind · Framer Motion · Spatie Permission · Axios
@@ -96,7 +113,7 @@ Children's-fashion storefront with a seeded, realistic catalog (4 categories, 16
 
 ---
 
-## 7. Soaply — Artisan Soap E-commerce
+## 8. Soaply — Artisan Soap E-commerce
 **Source:** _Not published._
 **Live Demo:** local demo under `demos/`.
 **Stack:** Laravel 11 (API) · React · MySQL · Sanctum · Context API · Axios · Tailwind
@@ -107,7 +124,7 @@ Mobile-first storefront for handmade soap with real-time search/filter and a Con
 
 ---
 
-## 8. Todo Fullstack — Fundamentals, done right
+## 9. Todo Fullstack — Fundamentals, done right
 **Source:** _Not published._
 **Live Demo:** local demo under `demos/`.
 **Stack:** Laravel · React · Material UI · REST · MySQL · Axios

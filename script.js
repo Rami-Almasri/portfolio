@@ -37,6 +37,20 @@ const PROJECTS = [
     tags: ['Laravel 12', 'React 19 · TypeScript', 'Composition Engine', 'Realtime (Reverb)', 'Kitchen Display', 'Stripe Webhooks', 'EN/AR · RTL', '85 Tests'],
   },
   {
+    name: 'FitCoach',
+    repo: 'fitcoach',
+    demo: 'demos/fitcoach/',
+    caseStudy: 'fitcoach',
+    cover: 'assets/fitcoach/player-dashboard.webp',
+    sub: 'Multi-Tenant Fitness Coaching & Gym SaaS',
+    badge: 'Flagship · SaaS',
+    featured: true,
+    filters: ['saas', 'react', 'laravel'],
+    desc: 'A white-label SaaS that gyms and coaches run their whole business on: three portals (gym owner, coach, athlete) plus a CMS-driven public website per gym. Coaches build workouts and 12-week programs; athletes open Today’s Workout, log every set with a rest timer and get a NEW PR celebration; owners run memberships, payments, invoices and revenue reports. An interactive anatomy body map links every muscle to its exercises — all from the database.',
+    note: 'Tenancy is enforced at the architecture level, not the UI: a single-database gym_id global scope that fails closed (no tenant → zero rows), resolved before route-model binding so {player} lookups can never cross gyms, with spatie permission teams for per-gym roles. Program assignments snapshot every session per athlete, so editing a template never silently rewrites someone’s plan in flight; set logging and workout completion are idempotent, and PR detection only fires against a prior baseline.',
+    tags: ['Laravel 12', 'React 18 · MUI', 'Multi-Tenant', 'Body Map (SVG)', 'Workout Engine', '~130 Tables', '689 API Routes', 'EN/AR · RTL', '218 Tests'],
+  },
+  {
     name: 'Aqar Syria',
     repo: 'Real-Estate',
     demo: 'demos/aqar/index.html',
@@ -275,6 +289,67 @@ closed</code></pre>
     <div class="cs-cta">
       <a href="demos/stack/" target="_blank" rel="noopener" class="btn btn-primary">Build a burger in the live demo ↗</a>
       <span class="cs-fine">The demo runs the real React app with an in-browser API recorded from the Laravel backend.</span>
+    </div>
+  `,
+
+  fitcoach: `
+    <span class="cs-tag">Case Study · Flagship SaaS</span>
+    <h2 class="cs-title">FitCoach <span class="grad">— Coaching, programmed</span></h2>
+    <p class="cs-lead">A multi-tenant platform that a gym, a PT studio or an online coach can run their entire business on — programming, live workout logging, progress, check-ins, nutrition, messaging, memberships and a public website — each tenant with its own branding, roles and modules.</p>
+    <figure class="cs-shot"><img src="assets/fitcoach/player-dashboard.webp" alt="FitCoach athlete dashboard with today's workout, readiness ring and streaks" loading="lazy"><figcaption>The athlete's day: today's session from their program, readiness, streaks, habits and the weekly check-in.</figcaption></figure>
+
+    <div class="cs-section">
+      <h3>① The Problem</h3>
+      <p>Coaching businesses glue together a spreadsheet for programs, WhatsApp for check-ins, a notes app for PRs and a separate tool for payments. Nothing knows that a missed session, a falling bodyweight and an expiring membership belong to the same person. I wanted <strong>one system where the coach's plan, the athlete's actual performance and the business side share a single data model</strong> — and where nothing (exercises, muscles, plans, prices, roles, texts) is hard-coded.</p>
+    </div>
+
+    <div class="cs-section">
+      <h3>② Three Portals, One Data Model</h3>
+      <div class="cs-gallery">
+        <figure><img src="assets/fitcoach/coach-workout-builder.webp" alt="Workout builder with adaptive set columns" loading="lazy"><figcaption>Workout builder: drag-reorder, supersets/circuits/EMOM blocks, and set columns that adapt to each exercise's tracking type.</figcaption></figure>
+        <figure><img src="assets/fitcoach/coach-program.webp" alt="Program overview with phases and weekly grid" loading="lazy"><figcaption>Programs as phases → weeks → days → workouts, with progression rules that only ever produce <em>suggestions</em> for the coach.</figcaption></figure>
+        <figure><img src="assets/fitcoach/coach-dashboard.webp" alt="Coach dashboard with alerts" loading="lazy"><figcaption>Coach command centre: compliance, missed sessions, overdue check-ins and expiring memberships, with thresholds set in admin settings.</figcaption></figure>
+        <figure><img src="assets/fitcoach/admin-reports.webp" alt="Revenue and reports" loading="lazy"><figcaption>Owner side: memberships, invoices, refunds, coupons and revenue / churn reports.</figcaption></figure>
+      </div>
+    </div>
+
+    <div class="cs-section">
+      <h3>③ Workout Mode — Built for a Phone Between Sets</h3>
+      <div class="cs-gallery">
+        <figure><img src="assets/fitcoach/mobile-workout-mode.webp" alt="Mobile workout execution mode" loading="lazy"><figcaption>Prefilled targets, "last time" performance, one tap per set, auto rest timer.</figcaption></figure>
+        <figure><img src="assets/fitcoach/mobile-nutrition.webp" alt="Mobile nutrition tracking" loading="lazy"><figcaption>Nutrition and water against coach-set targets.</figcaption></figure>
+      </div>
+      <ul class="cs-list">
+        <li><strong>Idempotent by design:</strong> starting a session uses a client UUID; every set is an upsert keyed by exercise-log + set number, so a flaky gym connection can retry freely; completing twice never duplicates PRs, events or notifications.</li>
+        <li><strong>Honest PRs:</strong> max weight, reps, e1RM (Epley/Brzycki, configurable) and volume are detected only against an earlier baseline — a new member's first session doesn't fire twenty fake records.</li>
+        <li><strong>Volume that respects physics:</strong> weight × reps is only computed for exercises where load is meaningful; time, distance and bodyweight movements track their own metrics.</li>
+      </ul>
+    </div>
+
+    <div class="cs-section">
+      <h3>④ An Anatomy Map Driven by Data</h3>
+      <figure class="cs-shot"><img src="assets/fitcoach/muscle-explorer-ar.webp" alt="Interactive muscle explorer in Arabic" loading="lazy"><figcaption>The muscle explorer in Arabic (RTL): tap a region, see its muscles and the exercises that train them.</figcaption></figure>
+      <p>Every clickable shape has a database identity: <code>body_region → muscle_group → exercise</code> with primary/secondary/stabilizer roles and activation. Nothing says "click chest → show these exercises". The SVG renderer sits behind a props contract with each region's <code>model_identifier</code> passed through, so a Three.js renderer can replace it later without touching the fitness domain. The library ships 74 exercises in English and Arabic.</p>
+    </div>
+
+    <div class="cs-section">
+      <h3>⑤ Multi-Tenancy That Fails Closed</h3>
+      <ul class="cs-list">
+        <li><strong>Single database, <code>gym_id</code> global scope:</strong> no tenant in context means zero rows, not every row. Shared library content (exercises, muscles, foods) is <code>gym_id NULL</code> and visible to all gyms but editable only by the platform.</li>
+        <li><strong>Tenant before route binding:</strong> the tenant middleware is prioritised ahead of Laravel's implicit model binding, so <code>/players/{player}</code> from another gym is a 404 — covered by a dedicated test.</li>
+        <li><strong>Roles are data:</strong> spatie permission <em>teams</em> keyed by gym; role templates are cloned per gym; portals and UI gating come from permissions, never <code>role === 'coach'</code>; privilege escalation is blocked server-side.</li>
+        <li><strong>No hard-coded business text:</strong> notification templates, settings, feature flags, custom fields, CMS pages and pricing all live in the database and are editable per gym.</li>
+      </ul>
+    </div>
+
+    <div class="cs-section">
+      <h3>⑥ Scale & Quality</h3>
+      <p>~130 tables · 689 API routes · 117 models · 337 React components · 218 backend feature tests (2,316 assertions) covering auth, tenant isolation, permissions, the workout flow, PR detection, billing idempotency and signed Stripe webhooks · full EN/AR with RTL · dark/light themes · OpenAPI spec generated from the routes.</p>
+    </div>
+
+    <div class="cs-cta">
+      <a href="demos/fitcoach/" target="_blank" rel="noopener" class="btn btn-primary">Try it as owner, coach or athlete ↗</a>
+      <span class="cs-fine">The demo runs the real React app with an in-browser API recorded from the Laravel backend — nothing you change is saved.</span>
     </div>
   `,
 

@@ -1,0 +1,1 @@
+import{Br as e,ua as t}from"./index-CJ8v1TIG.js";var n=t(),r=e((0,n.jsx)(`path`,{d:`M8 19c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2s-2 .9-2 2v10c0 1.1.9 2 2 2m6-12v10c0 1.1.9 2 2 2s2-.9 2-2V7c0-1.1-.9-2-2-2s-2 .9-2 2`}),`PauseRounded`);export{r as t};

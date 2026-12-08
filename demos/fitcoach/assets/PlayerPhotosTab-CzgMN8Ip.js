@@ -1,0 +1,1 @@
+import{t as e}from"./PhotosPanel-C-oHzoRd.js";import{ua as t}from"./index-CJ8v1TIG.js";var n=t();function r({player:t}){return(0,n.jsx)(e,{base:`/coach/players/${t.id}`})}export{r as default};

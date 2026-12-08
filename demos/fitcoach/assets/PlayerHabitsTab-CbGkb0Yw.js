@@ -1,0 +1,1 @@
+import{r as e}from"./rolldown-runtime-BLXQ4ufn.js";import{Ma as t,ua as n}from"./index-CJ8v1TIG.js";import{t as r}from"./HabitHistory-0LNyhFhh.js";import{c as i}from"./api-DHOV2kai.js";var a=e(t(),1),o=n();function s({player:e}){let t=(0,a.useMemo)(()=>i(e.id),[e.id]);return(0,o.jsx)(r,{queryKey:[`progress`,`player-habits`,e.id],fetchHistory:t.history})}export{s as default};
