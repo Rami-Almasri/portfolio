@@ -1,1 +1,0 @@
-import{t as e}from"./LookupsPage-BUUMB4f2.js";import{ua as t}from"./index-CJ8v1TIG.js";var n=t();function r(){return(0,n.jsx)(e,{type:`experience_levels`})}export{r as default};

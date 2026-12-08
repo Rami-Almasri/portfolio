@@ -1,1 +1,0 @@
-import"./rolldown-runtime-BLXQ4ufn.js";import{Br as e,Ma as t,ua as n}from"./index-CJ8v1TIG.js";t();var r=n(),i=e((0,r.jsx)(`path`,{d:`M18.41 16.59L13.82 12l4.59-4.59L17 6l-6 6 6 6zM6 6h2v12H6z`}),`FirstPage`),a=e((0,r.jsx)(`path`,{d:`M5.59 7.41L10.18 12l-4.59 4.59L7 18l6-6-6-6zM16 6h2v12h-2z`}),`LastPage`);export{i as n,a as t};

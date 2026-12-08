@@ -1,0 +1,1 @@
+import"./rolldown-runtime-BLXQ4ufn.js";import{Br as e,Ma as t,ua as n}from"./index-CVYdI8N8.js";t();var r=n(),i=e((0,r.jsx)(`path`,{d:`M15.41 16.09l-4.58-4.59 4.58-4.59L14 5.5l-6 6 6 6z`}),`KeyboardArrowLeft`),a=e((0,r.jsx)(`path`,{d:`M8.59 16.34l4.58-4.59-4.58-4.59L10 5.75l6 6-6 6z`}),`KeyboardArrowRight`);export{i as n,a as t};

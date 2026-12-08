@@ -1,0 +1,1 @@
+import{t as e}from"./LookupsPage-CaoGT-VC.js";import{ua as t}from"./index-CVYdI8N8.js";var n=t();function r(){return(0,n.jsx)(e,{type:`training_goals`})}export{r as default};

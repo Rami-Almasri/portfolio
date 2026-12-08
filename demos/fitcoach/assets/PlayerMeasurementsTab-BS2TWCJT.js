@@ -1,0 +1,1 @@
+import{ki as e,ua as t,yn as n}from"./index-CVYdI8N8.js";import{n as r,t as i}from"./MeasurementOverview-BBQiKFNc.js";var a=t();function o({player:t}){let o=e(`progress.manage`),s=`/coach/players/${t.id}`;return(0,a.jsxs)(n,{spacing:3,children:[(0,a.jsx)(i,{base:s}),(0,a.jsx)(r,{base:s,canManage:o})]})}export{o as default};
